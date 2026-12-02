@@ -1,29 +1,24 @@
-# Rudro Debnath — combined portfolio
+﻿# Rudro Debnath — Portfolio
 
-A single static portfolio built from the two original sites:
+Personal portfolio website for **Rudro Debnath** — competitive programmer and software developer, CSE student at University of Global Village, Bangladesh.
 
-- **Content / information** comes from the live site (`https://merudro.vercel.app/`): biography,
-  stats, skills and proficiency levels, three projects with their screenshots, competitive
-  programming profiles and expertise taxonomy, full education timeline, contact details and the
-  contact details.
-- **Design** combines both sites: the live site's animated grid hero, floating dots, scroll
-  progress bar, 3D code window, image-led project cards and detailed CP/education sections, plus
-  the local site's `<Rudro.dev/>` brand, status badge, terminal chrome and compilation footer,
-  glass cards, theme toggle, toast notifications and back-to-top button.
+**Live site:** https://merudro.vercel.app/
 
-The earlier redesign that already existed in the parent `Portfolio` folder was left untouched.
+## Overview
 
-## Live site
+This repository contains the static source for the live portfolio deployed on Vercel. It presents Rudro's profile, skills, projects, competitive programming background, education, and contact information.
 
-Deployed with GitHub Pages at:
-`https://rudro-debnath-for-real.github.io/portfolio/`
+## Features
 
-Pushes to `main` trigger the existing `.github/workflows/static.yml` workflow, which publishes the
-repository root to GitHub Pages.
+- Responsive single-page portfolio (HTML/CSS/JS, no build step)
+- Dark/light theme toggle with `localStorage` persistence
+- Animated hero, scroll reveals, counters, and skill bars
+- SEO basics: canonical URL, Open Graph/Twitter meta, JSON-LD Person schema, `robots.txt`, `sitemap.xml`
+- Contact form integrated with Google Forms (hidden iframe submission)
 
 ## Run locally
 
-Open `index.html` directly, or serve this folder:
+Open `index.html` directly, or serve the folder:
 
 ```bash
 python -m http.server 8000
@@ -31,38 +26,33 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## Files
+## Project structure
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | All page content and structure (works without JavaScript) |
-| `styles.css` | Design tokens, dark/light themes, layout and responsive rules |
-| `script.js` | Theme toggle, mobile menu, typing text, counters, skill bars, scroll effects, form |
-| `assets/` | Portrait, project screenshots and Codeforces logo copied from the live site |
+| `index.html` | Page content, metadata, and structured data |
+| `styles.css` | Styles, themes, layout, and responsive rules |
+| `script.js` | Theme toggle, navigation, animations, and contact form behavior |
+| `assets/` | Images and icons used by the site |
+| `robots.txt` | Crawler rules and sitemap reference |
+| `sitemap.xml` | Sitemap for search engines |
+
+## Deployment
+
+- **Primary (live):** Vercel — https://merudro.vercel.app/
+- **GitHub repo:** https://github.com/rudro-debnath-for-real/portfolio
+
+The repository also contains a GitHub Pages workflow (`.github/workflows/static.yml`), but the canonical production site is the Vercel deployment above.
+
+## Contact
+
+- Email: rudro12521049cse@gmail.com
+- GitHub: https://github.com/rudro-debnath-for-real
+- Codeforces: https://codeforces.com/profile/rudro1866
+- LinkedIn: https://www.linkedin.com/in/rudro-debnath/
 
 ## Notes
 
-- The contact form posts into the owner's Google Form, **Portfolio Contact Form**
-  (`https://docs.google.com/forms/d/e/1FAIpQLSfhNGzKnxuEwxhkM_1gdvDm1qdZPmqodgmfghb13sQrZBk4ow/viewform`).
-  Responses appear under the form's **Responses** tab (and can be linked to a Google Sheet).
-  Google Forms does not allow cross-origin `fetch()`, so the site submits the form into a hidden
-  iframe after client-side validation; the visitor stays on the page.
-
-### Google Form field mapping
-
-| Website field | Google Forms entry |
-| --- | --- |
-| Name | `entry.1367654919` |
-| Email | `entry.1750041587` |
-| Subject | `entry.595121519` |
-| Message | `entry.525533560` |
-
-### Automatic confirmation email
-
-A Google Apps Script named **Portfolio Form Autoreply** is bound to the form. Its installable
-`onFormSubmit` trigger sends each submitter a short acknowledgement from Rudro's Gmail; replies go
-to `serenufa.ciba@ugv.edu.bd`. The trigger is already installed, so no action is needed when the
-site is deployed.
-
-- Theme choice is saved in `localStorage`.
-- No build step, no runtime dependencies; ready for GitHub Pages, Vercel or Netlify.
+- The contact form posts to a Google Form via hidden iframe submission because Google Forms does not allow cross-origin `fetch()` confirmation from the browser.
+- Theme choice is stored in `localStorage`.
+- No runtime dependencies or build step required.
