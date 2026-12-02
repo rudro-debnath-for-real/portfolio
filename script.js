@@ -36,7 +36,7 @@
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
       try { localStorage.setItem('rudro_theme', next); } catch (e) { /* storage blocked */ }
-      showToast('Theme updated', 'Switched to ' + next + ' mode.', 'success');
+      // Theme changed silently.
     });
   }
 
