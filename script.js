@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rudro Debnath — combined portfolio interactions
+   Rudro Debnath - combined portfolio interactions
    ========================================================================== */
 (function () {
   'use strict';
@@ -264,7 +264,7 @@
         if (ok) {
           form.reset();
           Object.values(fields).forEach(input => setError(input, ''));
-          showToast('Message sent!', 'Saved to my Google Form — check your inbox for a confirmation.', 'success');
+          showToast('Message sent!', 'Your message was submitted successfully.', 'success');
         } else {
           showToast('Could not send message', 'Please email serenufa.ciba@ugv.edu.bd directly.', 'error');
         }
